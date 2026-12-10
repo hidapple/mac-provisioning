@@ -13,6 +13,14 @@
     enableFishIntegration = false;
   };
 
+  # direnv with nix-direnv: loads a project's flake dev shell on cd and keeps
+  # a GC root for it, so automatic GC does not delete its tools. The fish hook
+  # lives in the dotfiles' fish config (`direnv hook fish`), like mise.
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   # GnuPG. programs.gpg installs the gpg binary and manages ~/.gnupg/gpg.conf;
   # services.gpg-agent manages gpg-agent.conf + the launchd agent and points
   # the agent at pinentry-mac for a native (GUI + Keychain) passphrase prompt.
