@@ -1,9 +1,10 @@
-{ config, pkgs, username, ... }:
+{ config, lib, pkgs, username, ... }:
 {
   # Determinate Nix manages /etc/nix/nix.conf, so let nix-darwin not touch Nix.
   nix.enable = false;
 
   nixpkgs.hostPlatform = "aarch64-darwin";
+  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "1password-cli";
 
   system.primaryUser = username;
 
@@ -27,6 +28,7 @@
     universal-ctags
     ghq
     gh
+    _1password-cli
     # AI agent tools from the llm-agents.nix overlay
     llm-agents.herdr # terminal multiplexer for AI agents
     llm-agents.claude-code
